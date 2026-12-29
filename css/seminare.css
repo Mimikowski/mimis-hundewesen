@@ -246,12 +246,15 @@ body {
   }
   .Überschrift1{
     font-size: 19px;
-    padding-top:70px;
-    padding-bottom:25px;
+    padding: 70px 10px 25px;
   }
   .text1, .lefttop{
    font-size: 16px;
    padding-bottom: 40px;
+  }
+  .clickkontakt
+  {
+   font-size: 22px;
   }
 }
 
