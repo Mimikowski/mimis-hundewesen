@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="../pictures/favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anmeldung zum Training - HUNDEWESEN</title>
+  <style>
+    :root {
+      --primary: #2b4c7e;
+      --primary-hover: #1e365b;
+      --bg: #f4f8ff;
+      --card-bg: #ffffff;
+      --text: #24303e;
+      --text-muted: #5e6d82;
+      --border: #cbd5e1;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+/* Navbar container */
+.navbar {
+  background-color: #ffffff;
+  color: #333333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo styling */
+.navbar-logo {
+  font-size: 21px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: #333333;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.brand-icon {
+  height: 33px;
+  width: auto;  /* maintains aspect ratio */
+  display: block;
+}
+
+/* Default horizontal links on desktop */
+.navbar-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size:16px;
+  font-family: 'Times New Roman', Times, serif;
+  line-height: 1;
+}
+
+.navbar-links li a {
+  color: #555555;
+  text-decoration: none;
+  padding: 8px 16px;
+  display: block;
+  transition: color 0.3s ease;
+  transition:font-size 0.3s;
+}
+
+.navbar-links li a:hover {
+  color: #000000;
+  font-size: 16.5px;
+}
+
+.navbar-links li a.active {
+  color: #000000;
+}
+
+/* Hamburger icon for mobile */
+.hamburger-icon {
+  display: none;
+  cursor: pointer;
+  position: relative;
+  width: 30px;
+  height: 20px;
+  z-index: 100; /* Ensure it's on top of other content */
+}
+
+.hamburger-icon span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #333333;
+  position: absolute;
+  transition: all 0.3s ease-in-out;
+  left: 0;
+}
+
+.hamburger-icon span:nth-child(1) { top: 0; }
+.hamburger-icon span:nth-child(2) { top: 9px; }
+.hamburger-icon span:nth-child(3) { top: 18px; }
+
+/*
+  * Mobile Styles
+  * The media query below applies when the screen width is 767px or less.
+  */
+@media (max-width: 767px) {
+  .navbar {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 16px;
+  }
+
+  .navbar-links {
+      display: none; /* Hidden by default on mobile */
+      width: 100%;
+      flex-direction: column;
+      text-align: center;
+  }
+
+  /* Show the hamburger icon on mobile */
+  .hamburger-icon {
+      display: block;
+      position: absolute;
+      top: 24px;
+      right: 24px;
+  }
+  
+  /* Styles when the menu is open */
+  .navbar-open .navbar-links {
+      display: flex; /* Show links when parent has the class */
+  }
+
+  /* Hamburger to X transformation */
+  .navbar-open .hamburger-icon span:nth-child(1) {
+      transform: rotate(45deg);
+      top: 9px;
+  }
+  .navbar-open .hamburger-icon span:nth-child(2) {
+      opacity: 0;
+  }
+  .navbar-open .hamburger-icon span:nth-child(3) {
+      transform: rotate(-45deg);
+      top: 9px;
+  }
+}
+
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    .form-card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 32px;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px rgba(43, 76, 126, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    .form-header {
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    .form-header h1 {
+      font-size: 1.6rem;
+      color: black;
+      margin-bottom: 6px;
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 500;
+    }
+
+    .form-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      padding-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 24px 0 12px 0;
+      color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .col-span-2 {
+      grid-column: span 2;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .required {
+      color: #ba3838;
+    }
+
+  input::placeholder,
+  textarea::placeholder {
+    font-size: 0.8rem;          
+    font-weight: 400;          
+    font-style: normal;         
+    color: #94a3b8;           
+    opacity: 1;            /* Verhindert, dass Firefox den Text eigenmächtig verblassen lässt */
+  }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      background-color: #ffffff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(43, 76, 126, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .checkbox-group input {
+      margin-top: 3px;
+      accent-color: var(--primary);
+    }
+
+    .checkbox-group label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .checkbox-group a {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 24px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Honeypot Spam-Schutz */
+    .website-field {
+      display: none !important;
+    }
+
+    @media (max-width: 540px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .col-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+  /* Zentriert Banner und Formular zusammen auf max. 640px */
+.form-wrapper {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Banner oberhalb des Formulars */
+.form-banner {
+  width: 100%;
+  height: 190px;            /* Höhe des Banners */
+  border-radius: 8px;       /* Abgerundete Ecken wie im Bild */
+  overflow: hidden;         /* Schneidet überstehendes Bild an den Ecken ab */
+  margin-bottom: 14px;      /* Abstand nach unten zur Form-Card */
+  box-shadow: 0 4px 16px rgba(43, 76, 126, 0.08);
+  margin-top: 35px;
+}
+
+.form-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%; 
+  display: block;
+}
+
+/* Die weiße Box */
+.form-card {
+  background: var(--card-bg, #ffffff);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(43, 76, 126, 0.08);
+  border: 1px solid #cbd5e1;
+  overflow: hidden;         /* Damit der farbige Streifen oben bündig abschließt */
+}
+
+/* Der dezente Farbbalken ganz oben an der weißen Box (wie im Screenshot) */
+.card-accent-bar {
+  height: 10px;
+  background-color: #9cb3d3; /* Hellblau-Grauer Akzent */
+  width: 100%;
+}
+
+/* Padding für den Inhalt innerhalb der Karte */
+.form-header,
+form {
+  padding: 0 32px;
+}
+
+.form-header {
+  margin-top: 24px;
+}
+
+form {
+  padding-bottom: 32px;
+}
+
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="../index.html" class="navbar-logo">
+      <img src="../pictures/hundewesenlogo.jpg" alt="Hundewesen Logo" class="brand-icon">
+      <span class="brand-text">HUNDEWESEN</span>
+   </a>
+  <div class="hamburger-icon" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+  </div>
+  <ul class="navbar-links">
+      <li><a href="einzel.html">Einzeltraining</a></li>
+      <li><a href="gruppe.html">Gruppenkurse</a></li>
+      <li><a href="seminare.html">Seminare</a></li>
+      <li><a href="team.html">Team</a></li>      
+      <li><a href="anmeldung.html" class="active">Kontakt</a></li>
+  </ul>
+</nav>
+
+<script>
+    // Get the hamburger icon and the entire navbar
+    const hamburgerIcon = document.getElementById('hamburger');
+    const navbar = document.querySelector('.navbar');
+
+    // Add a click event listener to the hamburger icon
+    hamburgerIcon.addEventListener('click', () => {
+        // Toggle the 'navbar-open' class on the navbar to show/hide the links and transform the icon
+        navbar.classList.toggle('navbar-open');
+    });
+</script>
+
+
+
+<!-- Wrapper um Banner und Formular, damit beide exakt gleich breit zentriert sind -->
+<div class="form-wrapper">
+
+  <!-- HIER DAS BANNERBILD EINFÜGEN: -->
+  <div class="form-banner">
+    <!-- Pfad zu deinem Bild anpassen (z. B. bilder/hund-banner.jpg) -->
+    <img src="../pictures/eisscholle.jpg" alt="Hundeschule Training Banner">
+  </div>
+
+</div>
+
+  <div class="form-card">
+    <div class="form-header">
+      <h1>Hundetraining bei HUNDEWESEN</h1>
+      <p>Danke für dein Interesse! Bitte fülle das Formular aus. Ich melde mich zeitnah zur Terminabsprache bei dir.</p>
+    </div>
+
+    <form action="send_mail.php" method="POST">
+      <!-- Verstecktes Honeypot-Feld gegen Spam-Bots -->
+      <div class="website-field">
+        <label for="website">Website</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="section-title">Deine Kontaktdaten</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="vorname">Vorname <span class="required">*</span></label>
+          <input type="text" id="vorname" name="vorname" placeholder="z. B. Anna" required>
+        </div>
+        <div class="form-group">
+          <label for="nachname">Nachname <span class="required">*</span></label>
+          <input type="text" id="nachname" name="nachname" placeholder="z. B. Muster" required>
+        </div>
+        <div class="form-group">
+          <label for="email">E-Mail-Adresse <span class="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="name@beispiel.de" required>
+        </div>
+        <div class="form-group">
+          <label for="telefon">Telefonnummer <span class="required">*</span></label>
+          <input type="tel" id="telefon" name="telefon" placeholder="0170 1234567" required>
+        </div>
+        <div class="form-group">
+          <label for="plz">Postleitzahl <span class="required">*</span></label>
+          <input type="text" id="plz" name="plz" placeholder="12345" required>
+        </div>
+        <div class="form-group">
+          <label for="ort">Wohnort <span class="required">*</span></label>
+          <input type="text" id="ort" name="ort" placeholder="Musterstadt" required>
+        </div>
+      </div>
+
+      <div class="section-title">Angaben zu deinem Hund</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="hund_name">Name des Hundes <span class="required">*</span></label>
+          <input type="text" id="hund_name" name="hund_name" placeholder="z. B. Balu" required>
+        </div>
+        <div class="form-group">
+          <label for="hund_alter">Alter / Geburtsdatum <span class="required">*</span></label>
+          <input type="text" id="hund_alter" name="hund_alter" placeholder="z. B. 8 Monate oder 2 Jahre" required>
+        </div>
+        <div class="form-group col-span-2">
+          <label for="hund_rasse">Rasse / Mischling <span class="required">*</span></label>
+          <input type="text" id="hund_rasse" name="hund_rasse" placeholder="z. B. Golden Retriever, Mischling..." required>
+        </div>
+        <div class="form-group col-span-2">
+          <label for="nachricht">Dein Anliegen</label>
+          <textarea id="nachricht" name="nachricht" placeholder="Was ist euer Trainingsanlass?"></textarea>
+        </div>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="datenschutz" name="datenschutz" required>
+        <label for="datenschutz">
+          Ich habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> zur Kenntnis genommen und stimme zu, dass meine Daten zur Bearbeitung meiner Trainingsanfrage verarbeitet werden. <span class="required">*</span>
+        </label>
+      </div>
+
+      <button type="submit" class="submit-btn">Trainingsanfrage unverbindlich senden</button>
+    </form>
+  </div>
+
+</body>
+</html>
