@@ -178,6 +178,13 @@ body {
   line-height:1.6;
  }
 
+ .unterüberschrift {
+  margin-top: 45px;
+  margin-bottom: 12px;
+  font-size: 25px;
+  font-weight: 500;
+}
+
 
  /* images */
 
@@ -251,9 +258,11 @@ body {
    font-size: 16px;
    padding-bottom: 40px;
   }
-  .clickkontakt
-  {
+  .clickkontakt{
    font-size: 22px;
+  }
+  .unterüberschrift {
+    font-size: 19px;
   }
 }
 

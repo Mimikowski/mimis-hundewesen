@@ -285,3 +285,11 @@ ul {
   font-size: 0.75rem;
   color: #6b6e84;
 }
+
+@media (max-width: 768px){
+
+.centered{
+  font-size: 27px; 
+  white-space: normal; width: 90%;
+}
+}
